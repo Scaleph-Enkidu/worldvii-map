@@ -53,8 +53,8 @@
   @font-face { font-family: "Jost"; src: url("lib/fonts/jost-400.woff2?v=a61b232f") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Jost"; src: url("lib/fonts/jost-200.woff2?v=2bdfa208") format("woff2"); font-weight: 200; font-display: swap; }
   @font-face { font-family: "IBM Plex Mono"; src: url("lib/fonts/ibm-plex-mono-300.woff2?v=7b9722e5") format("woff2"); font-weight: 300; font-display: swap; }
-  @font-face { font-family: "Noto Sans JP Sub"; src: url("lib/fonts/noto-sans-jp-400-notes.woff2?v=035f7e35") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+304C, U+305F, U+3063, U+306E, U+30B3, U+30C6, U+30CA, U+30F3, U+4E0A, U+4E8C, U+5168, U+56FD, U+57CE, U+589F, U+5C04, U+5E02, U+5E55, U+5E72, U+5E95, U+5EC3, U+6559, U+6761, U+6D77, U+6E9D, U+7167, U+72B6, U+76F4, U+7DDA, U+8239, U+90FD, U+9244, U+9577; }
-  @font-face { font-family: "Noto Sans JP Sub"; src: url("lib/fonts/noto-sans-jp-200-subset.woff2?v=329475f9") format("woff2"); font-weight: 200; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP Sub"; src: url("lib/fonts/noto-sans-jp-400-notes.woff2?v=32396e79") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+304C, U+305F, U+3063, U+306E, U+30A8, U+30B3, U+30BF, U+30C6, U+30CA, U+30D9, U+30EC, U+30F3, U+30FC, U+4E0A, U+4E8C, U+5168, U+5317, U+56FD, U+57CE, U+5834, U+5854, U+589F, U+5C04, U+5E02, U+5E55, U+5E72, U+5E95, U+5EC3, U+6559, U+6761, U+6A4B, U+6D77, U+6E9D, U+7167, U+72B6, U+76F4, U+7DDA, U+8239, U+86C7, U+8ECC, U+9053, U+90FD, U+9244, U+92FC, U+9577, U+9802; }
+  @font-face { font-family: "Noto Sans JP Sub"; src: url("lib/fonts/noto-sans-jp-200-subset.woff2?v=b7b2fb82") format("woff2"); font-weight: 200; font-display: swap; }
   :root { --fx-ink: #eef2f5; --fx-dim: rgba(238, 242, 245, .52); --fx-glow: 150, 205, 255; --fx-rule: rgba(238, 242, 245, .24);
     --fx-shade: 0 0 .6em rgba(4, 8, 12, .8);
     --f-label: "Jost", "Futura", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
@@ -644,6 +644,21 @@ html[lang="ko"] { --f-jp: "Noto Sans JP Sub", "Apple SD Gothic Neo", "Malgun Got
 #sidePage { left: 64px; }
 #fsSeg3 { left: 10px; width: 44px; }
 #fsSeg3 button.on::after { left: 11px; right: 11px; }
+/* ---- 第 43 版：登場人物を完成稿に ---- */
+/* 1. 立ち絵の左右のぼかしを枠の幅の 13% に（下のぼかしは絵そのものに入っている） */
+.chr .pic img { -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, .156) 3.25%, rgba(0, 0, 0, .5) 6.5%, rgba(0, 0, 0, .844) 9.75%, #000 13%, #000 87%, rgba(0, 0, 0, .844) 90.25%, rgba(0, 0, 0, .5) 93.5%, rgba(0, 0, 0, .156) 96.75%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, .156) 3.25%, rgba(0, 0, 0, .5) 6.5%, rgba(0, 0, 0, .844) 9.75%, #000 13%, #000 87%, rgba(0, 0, 0, .844) 90.25%, rgba(0, 0, 0, .5) 93.5%, rgba(0, 0, 0, .156) 96.75%, transparent 100%); }
+/* 2. 小さい顔の列：主な人物と他の人物のあいだの細い線 */
+.chr .strip .dv { flex: none; align-self: center; width: 1px; height: calc(var(--thw) * .6); margin: 0 max(3px, .5cqw); background: rgba(238, 242, 245, .4); pointer-events: none; }
+/* ---- 第 44 版：エデンの終点図から鉄幕城へ。押せる地名は、点を白く塗って波紋を出す（地図の押せる地名と同じ） ---- */
+.note.go .dot { background: #fff; }
+.note.go .dot::before, .note.go .dot::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .95);
+  animation: rip 2.4s cubic-bezier(.2, .6, .3, 1) infinite; }
+.note.go .dot::after { animation-delay: 1.2s; }
+.note.go .hit { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; }
+.note.go .hit, .note.go .en, .note.go .jp { pointer-events: auto; cursor: pointer; }
+.noinfo .note.go *, .leaving .note.go *, .note.go.cov *, .busy .note.go * { pointer-events: none !important; }
+.relief .note.go .dot { background: #1d232b; }
+.relief .note.go .dot::before, .relief .note.go .dot::after { border-color: rgba(29, 35, 43, .9); }
 </style>
 </head>
 <body>
@@ -697,7 +712,7 @@ html[lang="ko"] { --f-jp: "Noto Sans JP Sub", "Apple SD Gothic Neo", "Malgun Got
 <script src="lib/leaflet.js?v=5a640ff8"></script>
 <script>
 // ---- 第 26 版：多言語。言語を決める（保存した選択 → 端末の言語 → 日本語） ----
-const I18N = {"ui":{"ja":{"pre":"戦前","post":"戦後","top":"俯瞰","ob":"45°","color":"実景","relief":"地形","labels":"地名","more":"詳細","info":"情報","back":"← 戻る","close":"× 閉じる","world":"世界観","chars":"登場人物","loading":"読み込み中","backhint":"もう一度スワイプで閉じる","err.noqr":"QRコードから開いてください","err.badqr":"QRコードが無効です。もう一度読み取ってください","err.browser":"このブラウザには対応していません","err.load":"読み込みに失敗しました。通信を確認して再読み込みしてください"},"en":{"pre":"PRE-WAR","post":"POST-WAR","top":"TOP","ob":"OBLIQUE","color":"COLOR","relief":"RELIEF","labels":"LABELS","more":"DETAILS","info":"INFO","back":"← BACK","close":"× CLOSE","world":"WORLD","chars":"CHARACTERS","loading":"LOADING","backhint":"Swipe again to close","err.noqr":"Please open this page from the QR code","err.badqr":"The QR code is invalid. Please scan it again","err.browser":"This browser is not supported","err.load":"Failed to load. Check your connection and reload."},"zhs":{"pre":"战前","post":"战后","top":"俯瞰","ob":"45°","color":"实景","relief":"地形","labels":"地名","more":"详情","info":"情报","back":"← 返回","close":"× 关闭","world":"世界观","chars":"登场人物","loading":"加载中","backhint":"再滑一次关闭","err.noqr":"请扫二维码打开","err.badqr":"二维码无效，请重新扫码","err.browser":"不支持这个浏览器","err.load":"加载失败。请检查网络后刷新"},"zht":{"pre":"戰前","post":"戰後","top":"俯瞰","ob":"45°","color":"實景","relief":"地形","labels":"地名","more":"詳情","info":"情報","back":"← 返回","close":"× 關閉","world":"世界觀","chars":"登場人物","loading":"載入中","backhint":"再滑一次關閉","err.noqr":"請掃 QR 碼開啟","err.badqr":"QR 碼無效，請重新掃描","err.browser":"不支援這個瀏覽器","err.load":"載入失敗。請檢查網路後重新整理"},"ko":{"pre":"전쟁 전","post":"전쟁 후","top":"평면","ob":"45°","color":"실경","relief":"지형","labels":"지명","more":"상세","info":"정보","back":"← 뒤로","close":"× 닫기","world":"세계관","chars":"등장인물","loading":"불러오는 중","backhint":"한 번 더 밀면 닫힙니다","err.noqr":"QR 코드로 열어 주세요","err.badqr":"QR 코드가 올바르지 않습니다. 다시 읽어 주세요","err.browser":"이 브라우저는 지원하지 않습니다","err.load":"불러오지 못했습니다. 연결을 확인하고 새로고침해 주세요"}},"fonts":{"zhs":{"family":"Noto Sans SC Sub","f200":"lib/fonts/noto-sans-sc-200-subset.woff2?v=2a6326ea","f400":"lib/fonts/noto-sans-sc-400-notes.woff2?v=7c85595c","range400":"U+0031, U+0033, U+0038, U+006D, U+00B7, U+4E24, U+5168, U+56FD, U+57CE, U+589F, U+5C04, U+5E02, U+5E55, U+5E72, U+5E95, U+5E9F, U+6559, U+6C9F, U+6D77, U+6DB8, U+7167, U+7684, U+76F4, U+7B14, U+7BB1, U+8239, U+88C5, U+9053, U+90FD, U+94C1, U+957F, U+96C6"},"zht":{"family":"Noto Sans TC Sub","f200":"lib/fonts/noto-sans-tc-200-subset.woff2?v=aef57570","f400":"lib/fonts/noto-sans-tc-400-notes.woff2?v=b7ef1e7b","range400":"U+0031, U+0033, U+0038, U+006D, U+00B7, U+4E7E, U+5168, U+5169, U+570B, U+57CE, U+589F, U+5C04, U+5E02, U+5E55, U+5E95, U+5EE2, U+6559, U+6AC3, U+6D77, U+6DB8, U+6E9D, U+7167, U+7684, U+76F4, U+7B46, U+8239, U+8CA8, U+9053, U+90FD, U+9435, U+9577"},"ko":{"family":"Noto Sans KR Sub","f200":"lib/fonts/noto-sans-kr-200-subset.woff2?v=bc42fb4c","f400":"lib/fonts/noto-sans-kr-400-notes.woff2?v=8da5f9c0","range400":"U+0031, U+0033, U+0038, U+006D, U+00B7, U+ACE7, U+AD50, U+AD6D, U+AE30, U+B108, U+B3C4, U+B450, U+B77C, U+B9B0, U+B9C9, U+B9D0, U+BC84, U+C0AC, U+C120, U+C131, U+C218, U+C2DC, U+C740, U+C758, U+C774, U+C7A5, U+C800, U+C801, U+C804, U+C870, U+C904, U+CCA0, U+CEE8, U+D14C, U+D3D0, U+D574, U+D5C8, U+D754"}},"names":{"ja":"日本語","en":"English","zhs":"简体中文","zht":"繁體中文","ko":"한국어"},"langs":["ja","en","zhs","zht","ko"]};
+const I18N = {"ui":{"ja":{"pre":"戦前","post":"戦後","top":"俯瞰","ob":"45°","color":"実景","relief":"地形","labels":"地名","more":"詳細","info":"情報","back":"← 戻る","close":"× 閉じる","world":"世界観","chars":"登場人物","loading":"読み込み中","backhint":"もう一度スワイプで閉じる","err.noqr":"QRコードから開いてください","err.badqr":"QRコードが無効です。もう一度読み取ってください","err.browser":"このブラウザには対応していません","err.load":"読み込みに失敗しました。通信を確認して再読み込みしてください"},"en":{"pre":"PRE-WAR","post":"POST-WAR","top":"TOP","ob":"OBLIQUE","color":"COLOR","relief":"RELIEF","labels":"LABELS","more":"DETAILS","info":"INFO","back":"← BACK","close":"× CLOSE","world":"WORLD","chars":"CHARACTERS","loading":"LOADING","backhint":"Swipe again to close","err.noqr":"Please open this page from the QR code","err.badqr":"The QR code is invalid. Please scan it again","err.browser":"This browser is not supported","err.load":"Failed to load. Check your connection and reload."},"zhs":{"pre":"战前","post":"战后","top":"俯瞰","ob":"45°","color":"实景","relief":"地形","labels":"地名","more":"详情","info":"情报","back":"← 返回","close":"× 关闭","world":"世界观","chars":"登场人物","loading":"加载中","backhint":"再滑一次关闭","err.noqr":"请扫二维码打开","err.badqr":"二维码无效，请重新扫码","err.browser":"不支持这个浏览器","err.load":"加载失败。请检查网络后刷新"},"zht":{"pre":"戰前","post":"戰後","top":"俯瞰","ob":"45°","color":"實景","relief":"地形","labels":"地名","more":"詳情","info":"情報","back":"← 返回","close":"× 關閉","world":"世界觀","chars":"登場人物","loading":"載入中","backhint":"再滑一次關閉","err.noqr":"請掃 QR 碼開啟","err.badqr":"QR 碼無效，請重新掃描","err.browser":"不支援這個瀏覽器","err.load":"載入失敗。請檢查網路後重新整理"},"ko":{"pre":"전쟁 전","post":"전쟁 후","top":"평면","ob":"45°","color":"실경","relief":"지형","labels":"지명","more":"상세","info":"정보","back":"← 뒤로","close":"× 닫기","world":"세계관","chars":"등장인물","loading":"불러오는 중","backhint":"한 번 더 밀면 닫힙니다","err.noqr":"QR 코드로 열어 주세요","err.badqr":"QR 코드가 올바르지 않습니다. 다시 읽어 주세요","err.browser":"이 브라우저는 지원하지 않습니다","err.load":"불러오지 못했습니다. 연결을 확인하고 새로고침해 주세요"}},"fonts":{"zhs":{"family":"Noto Sans SC Sub","f200":"lib/fonts/noto-sans-sc-200-subset.woff2?v=2e0a1658","f400":"lib/fonts/noto-sans-sc-400-notes.woff2?v=10cafcb7","range400":"U+0030, U+0031, U+0032, U+0033, U+0036, U+0038, U+0039, U+006B, U+006D, U+00B7, U+4E24, U+5168, U+5317, U+56FD, U+57CE, U+5854, U+589F, U+592A, U+5C04, U+5E02, U+5E55, U+5E72, U+5E95, U+5E9F, U+6559, U+6865, U+68AF, U+6C9F, U+6D77, U+6DB8, U+7167, U+7535, U+7684, U+76F4, U+7A7A, U+7B14, U+7BB1, U+8239, U+86C7, U+88C5, U+9053, U+90FD, U+94A2, U+94C1, U+957F, U+96C6, U+9876"},"zht":{"family":"Noto Sans TC Sub","f200":"lib/fonts/noto-sans-tc-200-subset.woff2?v=a20eadb8","f400":"lib/fonts/noto-sans-tc-400-notes.woff2?v=b144c1aa","range400":"U+0030, U+0031, U+0032, U+0033, U+0036, U+0038, U+0039, U+006B, U+006D, U+00B7, U+4E7E, U+5168, U+5169, U+5317, U+570B, U+57CE, U+5854, U+589F, U+592A, U+5C04, U+5E02, U+5E55, U+5E95, U+5EE2, U+6559, U+68AF, U+6A4B, U+6AC3, U+6D77, U+6DB8, U+6E9D, U+7167, U+7684, U+76F4, U+7A7A, U+7B46, U+8239, U+86C7, U+8CA8, U+9053, U+90FD, U+92FC, U+9435, U+9577, U+96C6, U+96FB, U+9802"},"ko":{"family":"Noto Sans KR Sub","f200":"lib/fonts/noto-sans-kr-200-subset.woff2?v=2d0a2dd4","f400":"lib/fonts/noto-sans-kr-400-notes.woff2?v=4601b90c","range400":"U+0030, U+0031, U+0032, U+0033, U+0036, U+0038, U+0039, U+006B, U+006D, U+00B7, U+AC15, U+ACE7, U+AD50, U+AD6D, U+AE30, U+AE38, U+B108, U+B192, U+B3C4, U+B450, U+B77C, U+B9AC, U+B9B0, U+B9C9, U+B9D0, U+BC40, U+BC84, U+BCA0, U+BD81, U+C0AC, U+C120, U+C131, U+C218, U+C2DC, U+C5D8, U+C6B0, U+C740, U+C758, U+C774, U+C7A5, U+C800, U+C801, U+C804, U+C870, U+C8FC, U+C904, U+CCA0, U+CEE8, U+D0D1, U+D130, U+D14C, U+D3D0, U+D574, U+D5C8, U+D754"}},"names":{"ja":"日本語","en":"English","zhs":"简体中文","zht":"繁體中文","ko":"한국어"},"langs":["ja","en","zhs","zht","ko"]};
 let LANG = 'ja';
 (function () {
   const pick = () => { for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ja'])) { const x = String(l).toLowerCase();
@@ -805,7 +820,7 @@ const MSGK = { 'QRコードから開いてください': 'err.noqr', 'QRコー�
   const meta = await fetch('meta.json', { cache: 'no-cache' }).then((r) => r.json());
   // 版の食い違い防止：このページの版番号と、サイトのデータ（meta.json）の版番号が違えば読み込み直す。
   // 古いページを開いたまま新しい画像を取りに行くと、地名と画像がずれ、境界の決まりも古いままになる
-  const BUILD = 27;
+  const BUILD = 28;
   const fresh = (b) => {          // 同じ版番号では 1 回だけ（アドレスに ?b= が付いていれば、もう試した）
     const q = '?b=' + encodeURIComponent(b);
     if (location.search === q) return false;
@@ -1270,6 +1285,7 @@ function markScroll() { const m = introEl.scrollHeight - introEl.clientHeight; i
         '<span class="dot"></span><div class="nt" style="left:' + tx + 'px;top:' + n.dy + 'px"><div class="en sx" data-set="latin"></div><div class="jp sx" data-set="kana"></div></div></div>';
       const m2 = L.marker(map.unproject([n.x + (lay.pad ? lay.pad[0] : 0), n.y + (lay.pad ? lay.pad[1] : 0)], lay.maxZoom), { icon: L.divIcon({ className: '', html: html, iconSize: null }), interactive: false, keyboard: false }).addTo(notesLayer);
       const el = m2.getElement(); el.querySelector('.en').textContent = n.en; el.querySelector('.jp').textContent = n.jp;
+      if (n.fly && meta.flyins && meta.flyins[n.fly] && meta.flyins[n.fly].from === key) goNote(el, n.fly);          // 第 44 版：押すともう一段降りる地名
       return { el: el, len: len };
     });
     // 時間割：地名を順に（点 → 線 → 文字）、そのあと紹介文を上から 1 行ずつ
@@ -1351,7 +1367,7 @@ function markScroll() { const m = introEl.scrollHeight - introEl.clientHeight; i
       // 終点画像が届くまで待つ（映像は最終コマで止まったまま。映像なしのときも同じ）
       await Promise.race([next.isLoading() ? new Promise((r) => next.once('load', r)) : Promise.resolve(), sleep(playing ? 3000 : 2500)]);
       flyv.classList.remove('show');
-      root.classList.add('flyend'); prewarmBack(key);
+      root.classList.add('flyend'); prewarmBack(key); preKids(key);
       await sleep(450);
       flyv.removeAttribute('src'); flyv.load();
       const fl = document.fonts ? [document.fonts.load('200 20px Jost'), document.fonts.load('300 12px "IBM Plex Mono"'), document.fonts.load('300 12px "Noto Sans JP Sub"', 'エ')] : [];
@@ -1366,10 +1382,96 @@ function markScroll() { const m = introEl.scrollHeight - introEl.clientHeight; i
       }
     } finally { flying = false; }
   }
+  // ---- 第 44 版：終点図の地名から、もう一段降りる（エデンの終点図の IRONVEIL → 鉄幕城）。「戻る」は一段上の終点図へ ----
+  function goNote(el, k) {
+    const nt = el.querySelector('.note'); if (!nt) return;
+    nt.classList.add('go'); const h = document.createElement('span'); h.className = 'hit'; nt.appendChild(h);
+    L.DomEvent.disableClickPropagation(nt); L.DomEvent.on(nt, 'click', (e) => { L.DomEvent.stop(e); flyOn(k); });
+  }
+  // 終点に着いたら、そこから降りる先（映像と終点の一枚画像）を先に取っておく
+  const preKids = (key) => { for (const k of Object.keys(meta.flyins || {})) if (meta.flyins[k].from === key) {
+    loadFly(k, flyV(k).video).catch(() => {}); const l = L0[meta.flyins[k].layer]; if (l && l.img) loadImg(l.img, TILE_MIME).catch(() => {}); } };
+  async function flyOn(key) {
+    const F = meta.flyins && meta.flyins[key];
+    if (!F || flying || switching || !st.fly || st.fly !== F.from || !root.classList.contains('flyend')) return;
+    flying = true;
+    const parent = st.fly, PV = st.flyV, V = flyV(key);
+    let swapped = false;
+    try {
+      const urlP = loadFly(key, V.video);
+      fxStop(); root.classList.add('leaving'); root.classList.remove('flyend');          // 紹介文・地名・ボタンが淡く消える
+      const waitT = setTimeout(() => root.classList.add('waiting'), 500);
+      const vurl = await Promise.race([urlP.catch(() => null), sleep(12000).then(() => null)]);
+      clearTimeout(waitT); root.classList.remove('waiting');
+      if (L0[V.layer] && L0[V.layer].img) loadImg(L0[V.layer].img, TILE_MIME).catch(() => {});
+      let playing = false; const ended = new Promise((r) => { flyv.onended = r; });
+      if (vurl) {
+        await primeVideo(flyv, vurl, 900);
+        try { flyv.currentTime = 0; } catch (e) {}
+        flyv.classList.add('show');
+        await sleep(420);
+        playing = await startVideo(flyv);
+        if (playing) for (let i = 0; i < 60 && flyv.currentTime < 0.4 && !flyv.ended; i++) await sleep(40);
+        else flyv.classList.remove('show');
+      }
+      // 映像が画面を覆ってから、裏で終点図を差し替える（映像なしのときはそのまま差し替える）
+      hideInfo(); root.classList.remove('leaving');
+      const lay = L0[V.layer];
+      st.flyParent = { key: parent, V: PV }; st.fly = key; st.flyV = V; swapped = true;
+      root.classList.remove('fly-' + parent); root.classList.add('fly-' + key);
+      const next = tl(V.layer); next.addTo(map); dropOthers(next); shown = next;
+      hardLayer = null; map.setMaxBounds(null); map.setMinZoom(-4); map.setMaxZoom(NZ(lay));
+      map.setView(limCenter(lay), coverZoom(lay), { animate: false });
+      limit(lay);
+      document.body.style.background = lay.bg; map.getContainer().style.background = lay.bg;
+      document.documentElement.classList.toggle('relief', lay.style === 'relief');
+      flyName.textContent = F.label;
+      if (playing) { await Promise.race([ended, sleep((F.duration + 4) * 1000)]); await sleep(250); }
+      await Promise.race([next.isLoading() ? new Promise((r) => next.once('load', r)) : Promise.resolve(), sleep(playing ? 3000 : 2500)]);
+      flyv.classList.remove('show');
+      root.classList.add('flyend');
+      await sleep(450);
+      flyv.removeAttribute('src'); flyv.load();
+      showInfo(key);
+    } catch (e) {
+      flyv.classList.remove('show'); root.classList.remove('leaving', 'waiting'); root.classList.add('flyend');
+      if (!swapped) showInfo(parent);          // 映像を出せなかった：元の終点図のまま、紹介文を出し直す
+    } finally { flying = false; }
+  }
+  // 一段上の終点図へ戻る：今の終点画像と地名を一枚にして重ね、その下で上の終点図に差し替え、重ねた絵を 0.5 秒で淡く消す
+  async function flyBackTo() {
+    const P = st.flyParent, key = st.fly, F = st.flyV || meta.flyins[key], lay = L0[F.layer];
+    let snap = null; flying = true;
+    try {
+      fxStop();
+      snap = snapStill(tl(F.layer), lay.bg); map.getContainer().appendChild(snap); void snap.offsetWidth;
+      if (notesLayer) { map.removeLayer(notesLayer); notesLayer = null; }
+      root.classList.add('leaving'); root.classList.remove('flyend');
+      const pl = L0[P.V.layer], next = tl(P.V.layer);
+      st.fly = P.key; st.flyV = P.V; st.flyParent = null;
+      root.classList.remove('fly-' + key); root.classList.add('fly-' + P.key);
+      hardLayer = null; map.setMaxBounds(null); map.setMinZoom(-4); map.setMaxZoom(NZ(pl));
+      next.addTo(map); dropOthers(next); shown = next;
+      map.setView(limCenter(pl), coverZoom(pl), { animate: false });
+      limit(pl);
+      document.body.style.background = pl.bg; map.getContainer().style.background = pl.bg;
+      document.documentElement.classList.toggle('relief', pl.style === 'relief');
+      flyName.textContent = meta.flyins[P.key].label;
+      await Promise.race([next.isLoading() ? new Promise((r) => next.once('load', r)) : Promise.resolve(), sleep(1500)]);
+      snap.style.transition = 'opacity .5s ease'; snap.style.opacity = '0';
+      await sleep(520);
+      snap.remove(); snap = null;
+      hideInfo(); root.classList.remove('leaving');
+      root.classList.add('flyend'); prewarmBack(P.key); preKids(P.key);
+      showInfo(P.key);
+    } catch (e) { backDone(); }
+    finally { if (snap) snap.remove(); flying = false; }
+  }
   // 戻る処理の締め：降下前の位置・境界の制限・地名・操作ボタンを元に戻す（途中で失敗しても、ここへ来れば元どおり）
   function backDone() {
     hideInfo(); flyv.classList.remove('show'); zoomGestures(false); map.options.inertia = true;
-    st.fly = null; root.classList.remove('flying', 'flyend', 'leaving', 'fly-eden', 'fly-coast');
+    st.fly = null; st.flyParent = null; root.classList.remove('flying', 'flyend', 'leaving', 'fly-eden', 'fly-coast', 'fly-iron');
+    for (const k of Object.keys(meta.flyins || {})) root.classList.remove('fly-' + k);
     hardLayer = null; map.setMaxBounds(null); map.setMinZoom(-4); map.setMaxZoom(ZCAP);
     curView = st.view;
     // もう降下前の位置にいるなら動かさない（setView をやり直すと、タイルを捨てて読み直すので一瞬空白になる）。倍率の刻みを戻すのはそのあと
@@ -1427,6 +1529,7 @@ function markScroll() { const m = introEl.scrollHeight - introEl.clientHeight; i
   }
   async function flyBack() {
     if (flying || !st.fly) return;
+    if (st.flyParent) return flyBackTo();          // 第 44 版：一段上の終点図へ
     const key = st.fly, F = st.flyV || meta.flyins[key], lay = L0[F.layer], PL = meta.flyins[key].pull;
     let held = null, fadeWas = null, snap = null;
     flying = true;
@@ -1856,21 +1959,21 @@ void main() {
     const C = labels.chars || []; if (!C.length) return;
     const wrap = el('div', 'chr'), pic = el('div', 'pic'), txt = el('div', 'txt'), strip = el('div', 'strip'), img = el('img');
     img.alt = ''; img.draggable = false; pic.appendChild(img); wrap.append(pic, txt, strip); sidePage.appendChild(wrap);
-    let cur = -1, tok = 0, sr = 0;
+    let cur = -1, tok = 0, sr = 0, dv = null; const ths = [], nMain = C.filter((c) => c.main).length;          // ths：顔の釦（線は数えない）。nMain：主な人物の数
     const hp = (e) => (root.classList.contains('rot') ? e.clientY : e.clientX);
     const mark = () => { const m = strip.scrollWidth - strip.clientWidth; strip.classList.toggle('ml', strip.scrollLeft > 1); strip.classList.toggle('mr', strip.scrollLeft < m - 1); };          // 端の淡さ：続きがある側だけ
     const glide = (to) => { cancelAnimationFrame(sr); const from = strip.scrollLeft, t0 = performance.now();
       to = Math.max(0, Math.min(Math.max(0, strip.scrollWidth - strip.clientWidth), to));
       const f = (now) => { const k = Math.min(1, (now - t0) / 420); strip.scrollLeft = from + (to - from) * (1 - Math.pow(1 - k, 3)); mark(); if (k < 1) sr = requestAnimationFrame(f); }; sr = requestAnimationFrame(f); };
     // 選んだ顔が全部見え、その先の一つが半分のぞく位置へ
-    const reveal = (i) => { const b = strip.children[i]; if (!b || !strip.clientWidth) return;
+    const reveal = (i) => { const b = ths[i]; if (!b || !strip.clientWidth) return;
       const cs = getComputedStyle(strip), pad = parseFloat(cs.paddingLeft) || 0, pk = b.offsetWidth * 0.55 + (parseFloat(cs.columnGap) || 0);
-      const l = b.offsetLeft - pad, r = l + b.offsetWidth, vw = strip.clientWidth - pad * 2, s0 = strip.scrollLeft, pr = i < C.length - 1 ? pk : 0, pl = i > 0 ? pk : 0;
+      const l = b.offsetLeft - pad, r = l + b.offsetWidth, vw = strip.clientWidth - pad * 2, s0 = strip.scrollLeft, dx = strip._dvx || 0, pr = i < C.length - 1 ? pk + (i === nMain - 1 ? dx : 0) : 0, pl = i > 0 ? pk + (i === nMain ? dx : 0) : 0;          // 線をまたぐ側は、線のぶんだけ余分に
       let to = s0; if (r > to + vw - pr) to = r - vw + pr; if (l < to + pl) to = l - pl;
       to = Math.round(to); if (Math.abs(to - s0) > 1) glide(to); else mark(); };
     const show = (i) => {
       if (i === cur) return; cur = i; const c = C[i], my = ++tok, n2 = (n) => String(n).padStart(2, '0');
-      [...strip.children].forEach((b, j) => b.classList.toggle('on', j === i)); reveal(i);
+      ths.forEach((b, j) => b.classList.toggle('on', j === i)); reveal(i);
       txt.textContent = '';
       const body = el('div', 'body'); for (const t of c.body) body.appendChild(el('p', '', t));
       txt.append(el('div', 'eyebrow', 'CHARACTER ' + n2(i + 1) + ' / ' + n2(C.length)), el('p', 'name', c.name), el('div', 'sub', c.jp), el('div', 'role', c.role), el('div', 'rule'), body);
@@ -1881,13 +1984,15 @@ void main() {
         img.onload = () => { if (my === tok) img.classList.add('on'); }; img.src = u; }).catch(() => {});
     };
     C.forEach((c, i) => { const b = el('button', 'th'), t = el('img'); b.setAttribute('aria-label', c.name); t.alt = ''; t.draggable = false; t.src = c.thumb || ''; b.appendChild(t);
-      b.onclick = () => { if (strip._mv) return; show(i); }; strip.appendChild(b); });
+      b.onclick = () => { if (strip._mv) return; show(i); }; strip.appendChild(b); ths.push(b); });
+    if (nMain > 0 && nMain < C.length) { dv = el('i', 'dv'); strip.insertBefore(dv, ths[nMain]); }          // 主な人物と他の人物のあいだに細い線
     if (C.length > 5) strip.classList.add('mr');
     // 使える幅を測って顔の大きさを決める：ふだんは五つ＋六つ目が半分。五つでは大きすぎる（頁の高さの 24% を超える）ほど横長なら、一つ増やす
     const layout = () => { const H = wrap.clientHeight; if (!strip.clientWidth || !H) return;
       const cs = getComputedStyle(strip), gap = Math.round(parseFloat(cs.columnGap) || 8), avail = strip.clientWidth - (parseFloat(cs.paddingLeft) || 0) * 2, cap = H * 0.24;
+      const ds = dv ? getComputedStyle(dv) : null, dvx = dv ? dv.offsetWidth + (parseFloat(ds.marginLeft) || 0) + (parseFloat(ds.marginRight) || 0) + gap : 0; strip._dvx = dvx;          // 線が取る幅（線＋左右の余白＋すき間一つ）
       let n = Math.min(5, C.length), w = 0;
-      for (;;) { const pk = n < C.length ? 0.55 : 0; w = (avail - gap * (pk ? n : n - 1)) / (n + pk); if (w <= cap || n >= C.length) break; n++; }
+      for (;;) { const pk = n < C.length ? 0.55 : 0; w = (avail - (nMain < n || (pk && nMain === n) ? dvx : 0) - gap * (pk ? n : n - 1)) / (n + pk); if (w <= cap || n >= C.length) break; n++; }
       w = Math.floor(Math.max(40, Math.min(w, cap))); strip._n = n; strip.style.gap = gap + 'px';          // 整数にそろえる（滑らせた先が 1px ずれないように）
       if (Math.abs(w - (strip._w || 0)) > 0.3) { strip._w = w; strip.style.setProperty('--thw', w.toFixed(2) + 'px'); if (cur >= 0) reveal(cur); }
       mark(); };
@@ -1923,7 +2028,7 @@ void main() {
   window.addEventListener('wv7fly', (e) => fly(e.detail));
   backBtn.onclick = flyBack;
   // 降下の映像は、いま見ている図の種類（実景／地形）に合うほうだけ先に取る。地形図に切り替えたら地形版も取る
-  const preFly = () => { if (meta.flyins) for (const key of Object.keys(meta.flyins)) loadFly(key, flyV(key).video).catch(() => {}); };
+  const preFly = () => { if (meta.flyins) for (const key of Object.keys(meta.flyins)) if (!meta.flyins[key].from) loadFly(key, flyV(key).video).catch(() => {}); };          // 第 44 版：一段下の降下（from あり）は、上の終点に着いてから取る
   if (meta.flyins) setTimeout(preFly, 2500);
   for (const b of document.querySelectorAll('.seg button')) if (b.dataset.k === 'style') b.addEventListener('click', () => setTimeout(preFly, 1500));
 })().catch((e) => {
